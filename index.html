@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ordering Demo</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="container">
+			<h1>Ordering Demo</h1>
+
+			<div class="actions">
+				<select id="categorySelect">
+					<option value="">-- Select Category --</option>
+				</select>
+
+				<select id="itemSelect">
+					<option value="">-- Select Item --</option>
+				</select>
+
+				<button class="primary" id="addItemBtn">Add Item</button>
+				<button class="danger" id="clearItemsBtn">Clear Items</button>
+			</div>
+
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Item</th>
+							<th>Width</th>
+							<th>Length/Height</th>
+							<th>Qty</th>
+							<th>Price</th>
+							<th>Base Price</th>
+							<th>Tiles/Modules</th>
+							<th>Module Size</th>
+							<th>Unit</th>
+							<th>Material</th>
+							<th>Install</th>
+							<th>Total</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody id="orderBody"></tbody>
+				</table>
+			</div>
+
+			<div class="submit-wrap">
+				<h2 id="grandTotal">Grand Total: ₱0.00</h2>
+				<button class="primary" id="submitOrderBtn">Submit Order</button>
+			</div>
+		</div>
+
+		<!-- Order Modal -->
+		<div class="modal" id="orderModal">
+			<div class="modal-content">
+				<span class="close">&times;</span>
+				<h2>Order Breakdown</h2>
+				<div id="orderSummary"></div>
+				<div class="modal-actions">
+					<button class="primary" id="proceedCustomerBtn">Proceed</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Customer Modal -->
+		<div class="modal" id="customerModal">
+			<div class="modal-content">
+				<span class="close">&times;</span>
+				<h2>Customer Info</h2>
+				<div class="customer-form">
+					<input type="text" id="firstName" placeholder="First Name" value="Anferny" />
+					<input type="text" id="lastName" placeholder="Last Name" value="Vanta" />
+					<input type="email" id="email" placeholder="Email" value="vantanferny@gmail.com" />
+					<input type="text" id="mobile" placeholder="Mobile Number" value="09175840900" />
+				</div>
+				<div class="modal-actions">
+					<button class="primary" id="confirmCustomerBtn">Confirm</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Success Modal -->
+		<div class="modal" id="successModal">
+			<div class="modal-content">
+				<span class="close" onclick="closeSuccessModal()">&times;</span>
+				<h2>Success!</h2>
+				<p>Order submitted successfully.</p>
+			</div>
+		</div>
+
+		<script src="sampleData.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
